@@ -1,0 +1,95 @@
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --hover: #fbfbfd;
+  --text: #1d1d1f;
+  --text-body: #424245;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --text-4: #aeaeb2;
+  --faint: #d2d2d7;
+  --hairline: rgba(0, 0, 0, 0.07);
+
+  --accent: #435e4b;
+  --accent-link: #2c4635;
+  --indigo: #46654f;
+  --x-blue: #46654f;
+  --heat: #ba1a1a;
+  --heat-bg: rgba(186, 26, 26, 0.1);
+  --live: #46654f;
+
+  --grad-blue: linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%);
+  --grad-warm: linear-gradient(135deg, #ff9f0a 0%, #ff375f 100%);
+  --grad-green: linear-gradient(135deg, #30d158 0%, #0a84ff 100%);
+  --grad-cta: linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
+
+  --font: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --r-pill: 999px;
+  --r-chip: 6px;
+  --r-thumb: 12px;
+  --r-card: 18px;
+  --r-panel: 22px;
+  --r-hero: 26px;
+  --r-sheet: 16px;
+
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05);
+  --sh-panel: 0 1px 3px rgba(0, 0, 0, 0.05), 0 14px 40px rgba(0, 0, 0, 0.05);
+  --sh-lift: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --sh-cta: 0 20px 54px rgba(0, 113, 227, 0.24);
+  --sh-overlay: 0 2px 8px rgba(0, 0, 0, 0.1), 0 30px 80px rgba(0, 0, 0, 0.24);
+
+  --track: #e8e8ed;
+
+  --max-read: 720px;
+  --max-grid: 1080px;
+  --pad-x: 22px;
+  --app-max: 560px;
+  --tabbar-inner-h: 62px;
+  --tabbar-gutter: 10px;
+  --tabbar-shell-h: calc(var(--tabbar-gutter) + var(--tabbar-inner-h) + var(--safe-bottom) + 8px);
+  --topbar-inner-h: 44px;
+  --topbar-h: calc(var(--topbar-inner-h) + var(--safe-top));
+
+  /* iOS 刘海 / 灵动岛 / Home Indicator（standalone 与 Safari 均可用） */
+  --safe-top: constant(safe-area-inset-top);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: constant(safe-area-inset-bottom);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: constant(safe-area-inset-left);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: constant(safe-area-inset-right);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --glass-nav-bg: rgba(245, 245, 247, 0.85);
+  --glass-tabbar-bg: rgba(255, 255, 255, 0.82);
+  --glass-sheet-bg: rgba(255, 255, 255, 0.88);
+  --glass-specular: rgba(255, 255, 255, 0.65);
+  --glass-edge: rgba(255, 255, 255, 0.65);
+  --scrim: rgba(28, 29, 27, 0.3);
+  --surface-card: #ffffff;
+  --warm-tint: #f8faf1;
+  --text-muted: #6e716e;
+  --r-panel-lg: 22px;
+  --r-sheet-top: 28px;
+  --press-scale: 0.97;
+  --spring-response: 0.32s;
+}
+
+@keyframes pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(48, 209, 88, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0);
+  }
+}

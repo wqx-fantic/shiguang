@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Life Manager - 待办事项</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#62612b",
+                        "inverse-surface": "#0c0f0a",
+                        "on-surface": "#2e342a",
+                        "on-error-container": "#6e1400",
+                        "on-primary-fixed": "#26471f",
+                        "on-secondary-container": "#475641",
+                        "secondary-fixed-dim": "#c8dabf",
+                        "outline-variant": "#adb4a7",
+                        "on-tertiary-container": "#61602a",
+                        "tertiary-fixed": "#fcfab4",
+                        "surface": "#f8faf1",
+                        "error-dim": "#791903",
+                        "error-container": "#fd795a",
+                        "surface-container-highest": "#dee5d6",
+                        "inverse-primary": "#d0f9c1",
+                        "secondary-fixed": "#d6e8cc",
+                        "error": "#a73b21",
+                        "tertiary-container": "#fcfab4",
+                        "on-surface-variant": "#5a6156",
+                        "surface-bright": "#f8faf1",
+                        "on-tertiary-fixed": "#4e4d19",
+                        "surface-container": "#ebf0e3",
+                        "primary-dim": "#395b31",
+                        "tertiary-fixed-dim": "#eeeca7",
+                        "surface-dim": "#d5dcce",
+                        "primary-fixed": "#c5eeb7",
+                        "on-primary-container": "#385a30",
+                        "on-tertiary-fixed-variant": "#6b6a33",
+                        "on-error": "#fff7f6",
+                        "on-secondary": "#edfee2",
+                        "on-primary-fixed-variant": "#416439",
+                        "surface-container-low": "#f1f5ea",
+                        "primary": "#45683c",
+                        "outline": "#767d71",
+                        "primary-fixed-dim": "#b7dfa9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dee5d6",
+                        "secondary": "#54634e",
+                        "secondary-dim": "#485742",
+                        "on-tertiary": "#fffcb7",
+                        "surface-tint": "#45683c",
+                        "on-primary": "#ebffe0",
+                        "background": "#f8faf1",
+                        "secondary-container": "#d6e8cc",
+                        "on-secondary-fixed-variant": "#50604a",
+                        "surface-container-high": "#e5eadd",
+                        "inverse-on-surface": "#9b9e96",
+                        "on-background": "#2e342a",
+                        "tertiary-dim": "#565520",
+                        "on-secondary-fixed": "#354330",
+                        "primary-container": "#c5eeb7"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    },
+                    spacing: {
+                        'safe': 'env(safe-area-inset-bottom)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .ambient-shadow { box-shadow: 0 8px 24px -4px rgba(69, 104, 60, 0.08); }
+        .task-checkbox:checked + div .check-icon { opacity: 1; transform: scale(1); }
+        .task-checkbox:checked ~ .task-content .task-title { text-decoration: line-through; color: theme('colors.outline-variant'); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col antialiased relative">
+<!-- TopAppBar from JSON -->
+<header class="bg-surface dark:bg-surface-dim w-full top-0 sticky z-40 transition-colors shadow-sm bg-surface-container-low dark:bg-surface-container flex items-center justify-between px-4 h-16">
+<button class="p-2 rounded-full hover:bg-surface-container-highest dark:hover:bg-surface-container-high transition-colors active:scale-95 text-on-surface-variant dark:text-on-surface-variant" id="menu-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-display font-bold text-primary dark:text-primary-fixed text-lg tracking-tight">Life Manager</h1>
+<button class="p-2 rounded-full hover:bg-surface-container-highest dark:hover:bg-surface-container-high transition-colors active:scale-95 text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-6 pb-28 md:pb-8">
+<!-- Segmented Control for List Filtering -->
+<div class="flex items-center bg-surface-container rounded-full p-1 mb-8 shadow-sm">
+<button class="flex-1 py-2 px-4 rounded-full bg-secondary-container text-on-secondary-container font-label text-sm font-bold shadow-sm transition-all text-center">今天</button>
+<button class="flex-1 py-2 px-4 rounded-full text-on-surface-variant hover:bg-surface-variant font-label text-sm font-medium transition-all text-center">全部</button>
+<button class="flex-1 py-2 px-4 rounded-full text-on-surface-variant hover:bg-surface-variant font-label text-sm font-medium transition-all text-center">已完成</button>
+</div>
+<!-- Task List Area -->
+<div class="space-y-4">
+<!-- Task 1: High Priority -->
+<label class="group relative flex items-start gap-4 p-5 bg-surface-container-lowest rounded-xl ambient-shadow border border-surface-container-highest hover:border-primary-dim transition-all cursor-pointer">
+<input class="task-checkbox peer sr-only" type="checkbox"/>
+<div class="flex-shrink-0 w-6 h-6 rounded border-2 border-outline flex items-center justify-center transition-colors peer-checked:bg-primary peer-checked:border-primary peer-focus-visible:ring-2 ring-primary-container ring-offset-2 mt-0.5">
+<span class="material-symbols-outlined check-icon opacity-0 scale-50 transition-all duration-200 text-on-primary text-sm font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="task-content flex-1 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title text-on-surface font-headline font-medium text-base transition-colors leading-tight">准备汇报材料</h3>
+<span class="flex-shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-error-container text-on-error-container font-label text-xs font-bold tracking-wide">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">priority_high</span>
+                            高优
+                        </span>
+</div>
+<p class="text-on-surface-variant font-body text-sm line-clamp-2">需整合Q3数据及市场分析报告，下午3点前完成初稿。</p>
+</div>
+</label>
+<!-- Task 2: Normal -->
+<label class="group relative flex items-start gap-4 p-5 bg-surface-container-lowest rounded-xl ambient-shadow border border-surface-container-highest hover:border-primary-dim transition-all cursor-pointer">
+<input class="task-checkbox peer sr-only" type="checkbox"/>
+<div class="flex-shrink-0 w-6 h-6 rounded border-2 border-outline flex items-center justify-center transition-colors peer-checked:bg-primary peer-checked:border-primary peer-focus-visible:ring-2 ring-primary-container ring-offset-2 mt-0.5">
+<span class="material-symbols-outlined check-icon opacity-0 scale-50 transition-all duration-200 text-on-primary text-sm font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="task-content flex-1 flex flex-col gap-1">
+<h3 class="task-title text-on-surface font-headline font-medium text-base transition-colors leading-tight">更新设计文档</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-variant text-on-surface-variant font-label text-xs">设计团队</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-surface-variant text-on-surface-variant font-label text-xs">UI/UX</span>
+</div>
+</div>
+</label>
+<!-- Task 3: Completed -->
+<label class="group relative flex items-start gap-4 p-5 bg-surface-container-low rounded-xl border border-surface-variant transition-all cursor-pointer opacity-75">
+<input checked="" class="task-checkbox peer sr-only" type="checkbox"/>
+<div class="flex-shrink-0 w-6 h-6 rounded border-2 border-primary bg-primary flex items-center justify-center transition-colors mt-0.5">
+<span class="material-symbols-outlined check-icon opacity-100 scale-100 text-on-primary text-sm font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="task-content flex-1 flex flex-col gap-1">
+<h3 class="task-title text-outline-variant font-headline font-medium text-base line-through transition-colors leading-tight">回复邮件</h3>
+<p class="text-outline-variant font-body text-sm line-through">已向供应商确认下周的物料配送时间。</p>
+</div>
+</label>
+</div>
+</main>
+<!-- BottomNavBar from JSON (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 rounded-t-xl bg-surface dark:bg-surface-dim bg-surface-container-high dark:bg-surface-container-highest shadow-lg flex justify-around items-center px-4 py-2 pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">calendar_today</span>
+<span class="font-label text-xs font-medium mt-1">Today</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">architecture</span>
+<span class="font-label text-xs font-medium mt-1">Crochet</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label text-xs font-medium mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">water_drop</span>
+<span class="font-label text-xs font-medium mt-1">Water</span>
+</button>
+<!-- Active Tab: To-Do -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-dim text-on-primary-container dark:text-on-primary rounded-full p-3 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">checklist</span>
+<span class="font-label text-xs font-medium mt-1">To-Do</span>
+</button>
+</nav>
+<!-- NavigationDrawer from JSON (Hidden by default, overlays on left) -->
+<div class="fixed inset-0 bg-inverse-surface/40 z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-overlay"></div>
+<aside class="bg-surface dark:bg-surface-dim h-full w-72 rounded-r-xl bg-surface-container dark:bg-surface-container-low shadow-xl fixed inset-y-0 left-0 z-[60] flex flex-col p-4 transform -translate-x-full transition-transform duration-300 ease-in-out" id="side-drawer">
+<!-- Header Profile -->
+<div class="flex items-center gap-4 mb-8 px-2 mt-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-container border-2 border-surface">
+<img alt="User Profile Picture" class="w-full h-full object-cover" data-alt="A minimalist, professional portrait photo of a user avatar, featuring a person in subtle, corporate-casual attire, set against a calm, nature-inspired neutral green background, illuminated by soft, diffused high-key studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpND21PgegSEhIrGRXcK2eobqDZ21SBPGWDtziHwWRO88R69GSpXv9LBMJMBGlZ2l8-gOEDNHaXxrBNQBA1orj0ncWTlVtgdxj6FvsEF7hAPOApaL8CCUJwauNPJeFpYct0rFYuB4kyD6Wfbn-qXTYfLPAdL_QqYTqAu0blA6idVJW7MgZ-ndGS6kAZZKiN-ZLj2yq3IDPrTuapbQ4wky6QyihFZz2IGFxnM9r0msd-R9q2U-Ro7xv"/>
+</div>
+<div class="flex flex-col">
+<h2 class="font-display font-black text-primary text-lg leading-tight">Alex Rivers</h2>
+<span class="font-body text-sm text-on-surface-variant">Pro Member</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">manage_accounts</span>
+<span class="font-body text-sm font-medium">Account Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-body text-sm font-medium">Preferences</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span>
+<span class="font-body text-sm font-medium">Usage Statistics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">help</span>
+<span class="font-body text-sm font-medium">Help &amp; Support</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 px-4 pb-4">
+<span class="font-body text-xs text-outline-variant">v2.4.0</span>
+</div>
+</aside>
+<!-- Simple Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const drawer = document.getElementById('side-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+
+            const toggleDrawer = () => {
+                const isOpen = !drawer.classList.contains('-translate-x-full');
+                if (isOpen) {
+                    drawer.classList.add('-translate-x-full');
+                    overlay.classList.add('opacity-0', 'pointer-events-none');
+                    overlay.classList.remove('opacity-100');
+                } else {
+                    drawer.classList.remove('-translate-x-full');
+                    overlay.classList.remove('opacity-0', 'pointer-events-none');
+                    overlay.classList.add('opacity-100');
+                }
+            };
+
+            menuBtn.addEventListener('click', toggleDrawer);
+            overlay.addEventListener('click', toggleDrawer);
+        });
+    </script>
+</body></html>

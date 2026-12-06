@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Water Tracker - Life Manager</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#62612b",
+                        "inverse-surface": "#0c0f0a",
+                        "on-surface": "#2e342a",
+                        "on-error-container": "#6e1400",
+                        "on-primary-fixed": "#26471f",
+                        "on-secondary-container": "#475641",
+                        "secondary-fixed-dim": "#c8dabf",
+                        "outline-variant": "#adb4a7",
+                        "on-tertiary-container": "#61602a",
+                        "tertiary-fixed": "#fcfab4",
+                        "surface": "#f8faf1",
+                        "error-dim": "#791903",
+                        "error-container": "#fd795a",
+                        "surface-container-highest": "#dee5d6",
+                        "inverse-primary": "#d0f9c1",
+                        "secondary-fixed": "#d6e8cc",
+                        "error": "#a73b21",
+                        "tertiary-container": "#fcfab4",
+                        "on-surface-variant": "#5a6156",
+                        "surface-bright": "#f8faf1",
+                        "on-tertiary-fixed": "#4e4d19",
+                        "surface-container": "#ebf0e3",
+                        "primary-dim": "#395b31",
+                        "tertiary-fixed-dim": "#eeeca7",
+                        "surface-dim": "#d5dcce",
+                        "primary-fixed": "#c5eeb7",
+                        "on-primary-container": "#385a30",
+                        "on-tertiary-fixed-variant": "#6b6a33",
+                        "on-error": "#fff7f6",
+                        "on-secondary": "#edfee2",
+                        "on-primary-fixed-variant": "#416439",
+                        "surface-container-low": "#f1f5ea",
+                        "primary": "#45683c",
+                        "outline": "#767d71",
+                        "primary-fixed-dim": "#b7dfa9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dee5d6",
+                        "secondary": "#54634e",
+                        "secondary-dim": "#485742",
+                        "on-tertiary": "#fffcb7",
+                        "surface-tint": "#45683c",
+                        "on-primary": "#ebffe0",
+                        "background": "#f8faf1",
+                        "secondary-container": "#d6e8cc",
+                        "on-secondary-fixed-variant": "#50604a",
+                        "surface-container-high": "#e5eadd",
+                        "inverse-on-surface": "#9b9e96",
+                        "on-background": "#2e342a",
+                        "tertiary-dim": "#565520",
+                        "on-secondary-fixed": "#354330",
+                        "primary-container": "#c5eeb7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom animation for the water ring to simulate subtle breathing/fluidity */
+        @keyframes subtle-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-liquid-ring {
+            animation: subtle-pulse 4s ease-in-out infinite;
+        }
+        
+        /* Smooth rendering for charts */
+        .chart-bar {
+            transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm flex items-center justify-between px-4 h-16 w-full z-50">
+<button aria-label="Menu" class="p-2 -ml-2 rounded-full hover:bg-surface-container-highest dark:hover:bg-surface-container-high transition-colors active:scale-95 transition-transform group">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed group-active:scale-95 transition-transform" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display font-bold text-primary dark:text-primary-fixed font-headline font-medium text-lg tracking-tight">Life Manager</h1>
+<button aria-label="Profile" class="p-2 -mr-2 rounded-full hover:bg-surface-container-highest dark:hover:bg-surface-container-high transition-colors active:scale-95 transition-transform group">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed group-active:scale-95 transition-transform" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 md:py-10 pb-28 md:pb-12 flex flex-col gap-8">
+<!-- Hero Section: Water Progress -->
+<section class="flex flex-col items-center justify-center w-full py-4">
+<div class="relative w-64 h-64 md:w-80 md:h-80 flex items-center justify-center">
+<!-- Background Ring -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-container-highest" cx="50" cy="50" fill="none" r="45" stroke-linecap="round" stroke-width="6"></circle>
+<!-- Progress Ring (60% = 282.7 * 0.6 = 169.6. Dashoffset = 282.7 - 169.6 = 113.1) -->
+<circle class="stroke-primary animate-liquid-ring" cx="50" cy="50" fill="none" r="45" stroke-dasharray="282.7" stroke-dashoffset="113.1" stroke-linecap="round" stroke-width="6" style="transition: stroke-dashoffset 1s ease-in-out;"></circle>
+</svg>
+<!-- Inner Tonal Glow (Ambient Depth) -->
+<div class="absolute inset-4 rounded-full bg-surface-container-low/50 shadow-[inset_0_4px_24px_rgba(69,104,60,0.08)] flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-primary mb-1 text-3xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="font-display font-bold text-4xl md:text-5xl text-on-surface tracking-tighter">1200</span>
+<span class="font-body text-sm md:text-base text-on-surface-variant font-medium">ml</span>
+</div>
+<p class="font-label text-xs text-outline mt-2 tracking-wide uppercase">Daily Goal: 2000 ml</p>
+<p class="font-label text-sm text-primary font-medium mt-1">60% Complete</p>
+</div>
+</div>
+</section>
+<!-- Quick Add Section (Bento Grid Style) -->
+<section class="w-full">
+<h2 class="font-headline font-semibold text-on-surface mb-4 px-1 text-lg">Quick Log</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+<!-- Add 250ml -->
+<button class="group relative overflow-hidden bg-surface rounded-xl p-4 flex flex-col items-center justify-center gap-2 border border-surface-container-highest hover:bg-surface-container-low hover:border-primary/30 transition-all duration-300 shadow-[0_2px_8px_rgba(69,104,60,0.04)] active:scale-95">
+<div class="bg-primary-container/30 group-hover:bg-primary-container text-primary rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="local_drink">local_drink</span>
+</div>
+<span class="font-label font-medium text-on-surface group-hover:text-primary transition-colors">Glass</span>
+<span class="font-body text-xs text-on-surface-variant">+250 ml</span>
+</button>
+<!-- Add 350ml -->
+<button class="group relative overflow-hidden bg-surface rounded-xl p-4 flex flex-col items-center justify-center gap-2 border border-surface-container-highest hover:bg-surface-container-low hover:border-primary/30 transition-all duration-300 shadow-[0_2px_8px_rgba(69,104,60,0.04)] active:scale-95">
+<div class="bg-primary-container/30 group-hover:bg-primary-container text-primary rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="coffee">coffee</span>
+</div>
+<span class="font-label font-medium text-on-surface group-hover:text-primary transition-colors">Mug</span>
+<span class="font-body text-xs text-on-surface-variant">+350 ml</span>
+</button>
+<!-- Add 500ml -->
+<button class="group relative overflow-hidden bg-surface rounded-xl p-4 flex flex-col items-center justify-center gap-2 border border-surface-container-highest hover:bg-surface-container-low hover:border-primary/30 transition-all duration-300 shadow-[0_2px_8px_rgba(69,104,60,0.04)] active:scale-95">
+<div class="bg-primary-container/30 group-hover:bg-primary-container text-primary rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="water_bottle">water_bottle</span>
+</div>
+<span class="font-label font-medium text-on-surface group-hover:text-primary transition-colors">Bottle</span>
+<span class="font-body text-xs text-on-surface-variant">+500 ml</span>
+</button>
+<!-- Custom Add -->
+<button class="group relative overflow-hidden bg-surface-container-low rounded-xl p-4 flex flex-col items-center justify-center gap-2 border border-transparent hover:bg-surface-container transition-all duration-300 active:scale-95">
+<div class="bg-surface text-on-surface-variant rounded-full p-2 shadow-sm group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</div>
+<span class="font-label font-medium text-on-surface">Custom</span>
+<span class="font-body text-xs text-on-surface-variant">Enter amount</span>
+</button>
+</div>
+</section>
+<!-- Trend Chart Section -->
+<section class="w-full">
+<div class="bg-surface rounded-xl p-5 md:p-6 shadow-[0_4px_24px_rgba(69,104,60,0.03)] border border-surface-container-highest/50 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline font-semibold text-on-surface">Weekly Trend</h2>
+<p class="font-body text-xs text-on-surface-variant mt-1">Average: 1850 ml/day</p>
+</div>
+<button aria-label="View Details" class="text-primary hover:bg-primary-container/50 rounded-lg p-2 transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- HTML/CSS Bar Chart -->
+<div class="h-40 w-full flex items-end justify-between gap-2 md:gap-4 mt-2">
+<!-- Day 1 -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-secondary-fixed-dim rounded-t-sm chart-bar opacity-80 group-hover:opacity-100 transition-opacity" style="height: 75%;"></div>
+</div>
+<span class="font-label text-[10px] md:text-xs text-on-surface-variant">Mon</span>
+</div>
+<!-- Day 2 -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-secondary-fixed-dim rounded-t-sm chart-bar opacity-80 group-hover:opacity-100 transition-opacity" style="height: 90%;"></div>
+</div>
+<span class="font-label text-[10px] md:text-xs text-on-surface-variant">Tue</span>
+</div>
+<!-- Day 3 -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-secondary-fixed-dim rounded-t-sm chart-bar opacity-80 group-hover:opacity-100 transition-opacity" style="height: 60%;"></div>
+</div>
+<span class="font-label text-[10px] md:text-xs text-on-surface-variant">Wed</span>
+</div>
+<!-- Day 4 -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-secondary-fixed-dim rounded-t-sm chart-bar opacity-80 group-hover:opacity-100 transition-opacity" style="height: 100%;"></div>
+<div class="absolute -top-6 bg-surface-container-highest text-on-surface text-[10px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">Goal</div>
+</div>
+<span class="font-label text-[10px] md:text-xs text-on-surface-variant">Thu</span>
+</div>
+<!-- Day 5 -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-secondary-fixed-dim rounded-t-sm chart-bar opacity-80 group-hover:opacity-100 transition-opacity" style="height: 85%;"></div>
+</div>
+<span class="font-label text-[10px] md:text-xs text-on-surface-variant">Fri</span>
+</div>
+<!-- Day 6 -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-secondary-fixed-dim rounded-t-sm chart-bar opacity-80 group-hover:opacity-100 transition-opacity" style="height: 40%;"></div>
+</div>
+<span class="font-label text-[10px] md:text-xs text-on-surface-variant">Sat</span>
+</div>
+<!-- Day 7 (Today) -->
+<div class="flex flex-col items-center flex-1 gap-2 group">
+<div class="w-full relative h-32 flex items-end justify-center bg-surface-container-low rounded-t-sm">
+<div class="w-full bg-primary rounded-t-sm chart-bar shadow-[0_-2px_8px_rgba(69,104,60,0.2)]" style="height: 60%;"></div>
+</div>
+<span class="font-label text-[10px] md:text-xs font-bold text-primary">Sun</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface dark:bg-surface-dim shadow-lg rounded-t-xl z-50">
+<!-- Today (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mb-1 group-hover:text-on-surface" data-icon="calendar_today">calendar_today</span>
+<span class="font-label text-xs font-medium">Today</span>
+</a>
+<!-- Crochet (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mb-1 group-hover:text-on-surface" data-icon="architecture">architecture</span>
+<span class="font-label text-xs font-medium">Crochet</span>
+</a>
+<!-- Dashboard (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mb-1 group-hover:text-on-surface" data-icon="dashboard">dashboard</span>
+<span class="font-label text-xs font-medium">Dashboard</span>
+</a>
+<!-- Water (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-dim text-on-primary-container dark:text-on-primary rounded-full p-3 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 shadow-sm relative -top-2 border-4 border-surface" href="#">
+<span class="material-symbols-outlined mb-0.5" data-icon="water_drop" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+<span class="font-label text-xs font-bold">Water</span>
+</a>
+<!-- To-Do (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mb-1 group-hover:text-on-surface" data-icon="checklist">checklist</span>
+<span class="font-label text-xs font-medium">To-Do</span>
+</a>
+</nav>
+<!-- Navigation Drawer (Hidden by default, structure provided based on JSON) -->
+<!-- In a real app, this would be toggled via JS by the menu button -->
+<div aria-hidden="true" class="hidden fixed inset-0 z-[60] bg-inverse-surface/40 backdrop-blur-sm transition-opacity">
+<aside class="fixed inset-y-0 left-0 z-[60] flex flex-col p-4 bg-surface dark:bg-surface-dim shadow-xl h-full w-72 rounded-r-xl transform transition-transform -translate-x-full">
+<!-- Header Profile -->
+<div class="flex flex-col items-start p-4 mb-4 border-b border-surface-container dark:border-surface-container-low">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold text-xl mb-3">
+                    AR
+                </div>
+<h2 class="font-display font-black text-primary text-lg">Alex Rivers</h2>
+<p class="font-body text-sm text-on-surface-variant">Pro Member</p>
+</div>
+<!-- Nav Items -->
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg font-body text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span> Account Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg font-body text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span> Preferences
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg font-body text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span> Usage Statistics
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 rounded-lg font-body text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span> Help &amp; Support
+                </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-surface-container dark:border-surface-container-low">
+<p class="font-label text-xs text-outline-variant text-center">v2.4.0</p>
+</div>
+</aside>
+</div>
+</body></html>

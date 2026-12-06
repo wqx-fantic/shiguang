@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Today Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary": "#62612b",
+                      "inverse-surface": "#0c0f0a",
+                      "on-surface": "#2e342a",
+                      "on-error-container": "#6e1400",
+                      "on-primary-fixed": "#26471f",
+                      "on-secondary-container": "#475641",
+                      "secondary-fixed-dim": "#c8dabf",
+                      "outline-variant": "#adb4a7",
+                      "on-tertiary-container": "#61602a",
+                      "tertiary-fixed": "#fcfab4",
+                      "surface": "#f8faf1",
+                      "error-dim": "#791903",
+                      "error-container": "#fd795a",
+                      "surface-container-highest": "#dee5d6",
+                      "inverse-primary": "#d0f9c1",
+                      "secondary-fixed": "#d6e8cc",
+                      "error": "#a73b21",
+                      "tertiary-container": "#fcfab4",
+                      "on-surface-variant": "#5a6156",
+                      "surface-bright": "#f8faf1",
+                      "on-tertiary-fixed": "#4e4d19",
+                      "surface-container": "#ebf0e3",
+                      "primary-dim": "#395b31",
+                      "tertiary-fixed-dim": "#eeeca7",
+                      "surface-dim": "#d5dcce",
+                      "primary-fixed": "#c5eeb7",
+                      "on-primary-container": "#385a30",
+                      "on-tertiary-fixed-variant": "#6b6a33",
+                      "on-error": "#fff7f6",
+                      "on-secondary": "#edfee2",
+                      "on-primary-fixed-variant": "#416439",
+                      "surface-container-low": "#f1f5ea",
+                      "primary": "#45683c",
+                      "outline": "#767d71",
+                      "primary-fixed-dim": "#b7dfa9",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-variant": "#dee5d6",
+                      "secondary": "#54634e",
+                      "secondary-dim": "#485742",
+                      "on-tertiary": "#fffcb7",
+                      "surface-tint": "#45683c",
+                      "on-primary": "#ebffe0",
+                      "background": "#f8faf1",
+                      "secondary-container": "#d6e8cc",
+                      "on-secondary-fixed-variant": "#50604a",
+                      "surface-container-high": "#e5eadd",
+                      "inverse-on-surface": "#9b9e96",
+                      "on-background": "#2e342a",
+                      "tertiary-dim": "#565520",
+                      "on-secondary-fixed": "#354330",
+                      "primary-container": "#c5eeb7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Inter", "sans-serif"],
+                      "display": ["Inter", "sans-serif"],
+                      "body": ["Inter", "sans-serif"],
+                      "label": ["Inter", "sans-serif"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Navigation Drawer (Hidden by default, structure maintained per JSON) -->
+<aside class="fixed inset-y-0 left-0 z-[60] flex flex-col p-4 bg-surface dark:bg-surface-dim h-full w-72 rounded-r-xl shadow-xl transform -translate-x-full transition-transform duration-300 bg-surface-container dark:bg-surface-container-low" id="nav-drawer">
+<div class="flex items-center gap-4 mb-8 p-2">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xl">AR</div>
+<div>
+<h2 class="font-display font-black text-primary text-lg">Alex Rivers</h2>
+<p class="text-on-surface-variant text-sm">Pro Member</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+                Account Settings
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Preferences
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Usage Statistics
+            </a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help &amp; Support
+            </a>
+</nav>
+<div class="mt-auto text-center text-xs text-on-surface-variant opacity-70">v2.4.0</div>
+</aside>
+<!-- Overlay for Drawer -->
+<div class="fixed inset-0 bg-inverse-surface/50 z-50 hidden transition-opacity opacity-0" id="drawer-overlay"></div>
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-surface-dim flex items-center justify-between px-4 h-16 w-full shadow-sm bg-surface-container-low dark:bg-surface-container">
+<button class="p-2 rounded-full text-primary dark:text-primary-fixed hover:bg-surface-container-highest dark:hover:bg-surface-container-high transition-colors active:scale-95 transition-transform flex items-center justify-center" id="menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline font-medium text-lg font-display font-bold text-primary dark:text-primary-fixed">Life Manager</h1>
+<button class="p-2 rounded-full text-primary dark:text-primary-fixed hover:bg-surface-container-highest dark:hover:bg-surface-container-high transition-colors active:scale-95 transition-transform flex items-center justify-center">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-2xl mx-auto p-4 pb-28 md:pb-8 flex flex-col gap-4">
+<!-- Header Text -->
+<div class="py-2">
+<h2 class="font-display text-2xl font-bold text-on-surface">今日概览</h2>
+<p class="font-body text-sm text-on-surface-variant mt-1">Keep growing, one step at a time.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Water Progress Card -->
+<div class="bg-surface-container-high rounded-[2rem] p-6 shadow-sm flex items-center justify-between relative overflow-hidden group hover:bg-surface-container-highest transition-colors duration-300">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/5 rounded-full blur-2xl"></div>
+<div class="z-10">
+<div class="flex items-center gap-2 text-primary mb-1">
+<span class="material-symbols-outlined filled text-xl">water_drop</span>
+<h3 class="font-label font-medium text-sm">水分补充</h3>
+</div>
+<div class="font-headline font-bold text-2xl text-on-surface mt-2">1200<span class="text-base text-on-surface-variant font-normal"> / 2000ml</span></div>
+<p class="text-xs text-on-surface-variant mt-1">还要喝两杯！</p>
+</div>
+<!-- Circular Progress -->
+<div class="relative w-20 h-20 z-10 flex-shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-linecap="round" stroke-width="4"></path>
+<path class="text-primary stroke-current" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="60, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-bold text-primary text-sm">60%</div>
+</div>
+</div>
+<!-- Crochet Project Card -->
+<div class="bg-secondary-container rounded-[2rem] p-6 shadow-sm flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<div class="flex items-center gap-2 text-on-secondary-container mb-1">
+<span class="material-symbols-outlined text-xl">architecture</span>
+<h3 class="font-label font-medium text-sm">钩织项目</h3>
+</div>
+<h4 class="font-headline font-bold text-lg text-on-secondary-container">蓝色围巾</h4>
+</div>
+<span class="material-symbols-outlined text-on-secondary-container opacity-50">more_horiz</span>
+</div>
+<div>
+<div class="flex justify-between text-xs text-on-secondary-fixed-variant font-medium mb-2">
+<span>进度</span>
+<span>65%</span>
+</div>
+<div class="w-full bg-secondary-fixed-dim rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000 ease-out" style="width: 65%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- To-Do Summary -->
+<div class="bg-surface-container rounded-[2rem] p-6 shadow-sm mt-2">
+<div class="flex items-center justify-between mb-5">
+<h3 class="font-headline font-bold text-lg text-on-surface">今日待办</h3>
+<button class="text-primary text-sm font-medium hover:underline active:opacity-70 transition-opacity">全部查看</button>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3 group cursor-pointer">
+<span class="material-symbols-outlined filled text-primary mt-0.5 group-active:scale-90 transition-transform">check_circle</span>
+<div>
+<p class="text-on-surface text-sm font-medium line-through opacity-60">晨间拉伸 15分钟</p>
+<p class="text-xs text-on-surface-variant opacity-60">08:00 AM</p>
+</div>
+</li>
+<li class="flex items-start gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-outline-variant mt-0.5 group-hover:text-primary group-active:scale-90 transition-all">radio_button_unchecked</span>
+<div>
+<p class="text-on-surface text-sm font-medium">整理工作台</p>
+<p class="text-xs text-on-surface-variant">创造清爽的环境</p>
+</div>
+</li>
+<li class="flex items-start gap-3 group cursor-pointer">
+<span class="material-symbols-outlined text-outline-variant mt-0.5 group-hover:text-primary group-active:scale-90 transition-all">radio_button_unchecked</span>
+<div>
+<p class="text-on-surface text-sm font-medium">阅读《设计心理学》第3章</p>
+<span class="inline-block mt-1 px-2 py-0.5 bg-tertiary-container text-on-tertiary-container text-[10px] rounded-full font-medium">学习</span>
+</div>
+</li>
+</ul>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile only, hidden on md+) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-surface-dim bg-surface-container-high dark:bg-surface-container-highest shadow-lg fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe">
+<!-- Active Tab: Today -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-dim text-on-primary-container dark:text-on-primary rounded-full p-3 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined filled">calendar_today</span>
+<span class="font-label text-xs font-medium mt-1">Today</span>
+</button>
+<!-- Inactive Tabs -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">architecture</span>
+<span class="font-label text-xs font-medium mt-1">Crochet</span>
+</button>
+<!-- Central Dashboard Button (styled slightly differently to anchor it if needed, but keeping JSON classes) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label text-xs font-medium mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">water_drop</span>
+<span class="font-label text-xs font-medium mt-1">Water</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant p-2 hover:bg-secondary-container dark:hover:bg-secondary-dim transition-all active:scale-90 duration-200 rounded-xl">
+<span class="material-symbols-outlined">checklist</span>
+<span class="font-label text-xs font-medium mt-1">To-Do</span>
+</button>
+</nav>
+<!-- Desktop Nav Replacement (Very basic for md+ screens since bottom nav is hidden) -->
+<div class="hidden md:flex fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-surface-container-highest rounded-full px-6 py-3 shadow-lg gap-8 items-center z-50">
+<button class="flex items-center gap-2 text-on-primary-container bg-primary-container px-4 py-2 rounded-full font-medium text-sm transition-all">
+<span class="material-symbols-outlined filled text-lg">calendar_today</span> Today
+        </button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">architecture</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">dashboard</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">water_drop</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">checklist</span></button>
+</div>
+<!-- Script for Drawer Toggle -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const drawer = document.getElementById('nav-drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            let isOpen = false;
+
+            function toggleDrawer() {
+                isOpen = !isOpen;
+                if (isOpen) {
+                    drawer.classList.remove('-translate-x-full');
+                    overlay.classList.remove('hidden');
+                    // Small delay to allow display:block to apply before animating opacity
+                    setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                } else {
+                    drawer.classList.add('-translate-x-full');
+                    overlay.classList.add('opacity-0');
+                    setTimeout(() => overlay.classList.add('hidden'), 300);
+                }
+            }
+
+            menuBtn.addEventListener('click', toggleDrawer);
+            overlay.addEventListener('click', toggleDrawer);
+        });
+    </script>
+</body></html>

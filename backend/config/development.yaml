@@ -1,0 +1,22 @@
+app:
+  debug: true
+
+server:
+  reload: true
+
+postgres:
+  host: localhost
+
+redis:
+  host: localhost
+
+storage:
+  endpoint_url: http://localhost:9000
+  access_key: shiguang
+  secret_key: shiguang123
+  bucket: shiguang
+  region: us-east-1
+  public_base_url: http://localhost:9000/shiguang
+
+logging:
+  level: DEBUG

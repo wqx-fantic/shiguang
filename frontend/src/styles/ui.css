@@ -1,0 +1,224 @@
+/* Shared Apple-style surfaces — panel, hero CTA, list rows */
+
+.panel {
+  margin-bottom: 18px;
+  background: var(--surface);
+  border-radius: var(--r-panel);
+  box-shadow: var(--sh-panel);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 0;
+}
+
+.panel-head h3 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.panel-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  text-align: left;
+  transition: background 0.15s ease, transform 100ms ease-out;
+}
+
+.panel-row + .panel-row {
+  border-top: 1px solid var(--hairline);
+}
+
+.panel-row:active {
+  background: var(--hover);
+  transform: scale(0.995);
+}
+
+.row-lead {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  flex: none;
+  color: var(--text-3);
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.row-sub {
+  font-size: 12.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row-chevron {
+  color: var(--faint);
+  flex: none;
+}
+
+.link-btn {
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--accent-link);
+  border-radius: var(--r-pill);
+  transition: background 0.15s ease, transform 100ms ease-out;
+}
+
+.link-btn:active {
+  background: rgba(0, 113, 227, 0.08);
+  transform: scale(0.97);
+}
+
+.progress-track {
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transition: width 0.4s var(--ease-out-quart);
+}
+
+/* Colored hero — the one accent moment per screen */
+.hero-cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  border-radius: var(--r-hero);
+  padding: 20px;
+  background: var(--grad-cta);
+  box-shadow: var(--sh-cta);
+  color: #fff;
+}
+
+.hero-cta .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+  pointer-events: none;
+}
+
+.hero-cta .orb-a {
+  width: 220px;
+  height: 220px;
+  right: -60px;
+  top: -80px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hero-cta .orb-b {
+  width: 180px;
+  height: 180px;
+  left: 10%;
+  bottom: -110px;
+  background: rgba(130, 90, 255, 0.45);
+}
+
+.hero-cta .hero-main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hero-cta .hero-copy h2 {
+  font-size: 15px;
+  font-weight: 550;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero-cta .hero-total {
+  margin-top: 4px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.hero-cta .hero-total strong {
+  font-size: 40px;
+}
+
+.hero-cta .hero-goal {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.hero-cta .hero-hint {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-cta .hero-percent {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero-cta .glass-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 550;
+  transition: transform 100ms ease-out, background 150ms ease;
+}
+
+.hero-cta .glass-chip:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hero-cta .quick-row {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}

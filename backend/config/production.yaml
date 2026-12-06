@@ -1,0 +1,9 @@
+app:
+  debug: false
+
+server:
+  reload: false
+
+logging:
+  level: INFO
+  json_logs: true

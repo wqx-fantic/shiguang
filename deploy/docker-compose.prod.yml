@@ -1,0 +1,219 @@
+# 生产环境完整栈：Nginx + 前端 + API + Collector + 中间件
+# 用法（在 /opt/shiguang 目录）：
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
+
+name: shiguang
+
+services:
+  postgres:
+    # pgvector 官方镜像（Debian 基底）。扩展本体随镜像就位，向量列按需再建。
+    # 注意：由 alpine(musl) 换到 Debian(glibc) 后 collation 规则不同，
+    # 跨镜像/跨机器一律走 pg_dump / pg_restore，不要复制数据目录。
+    image: pgvector/pgvector:pg17
+    container_name: shiguang-postgres
+    restart: unless-stopped
+    security_opt:
+      - seccomp=unconfined
+    mem_limit: 768m
+    # 按 4G 机器调参；建 HNSW 索引前可临时调高 maintenance_work_mem
+    command: >
+      postgres
+      -c shared_buffers=192MB
+      -c effective_cache_size=512MB
+      -c maintenance_work_mem=128MB
+      -c work_mem=8MB
+      -c max_connections=50
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shiguang}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-shiguang}
+      TZ: Asia/Shanghai
+    volumes:
+      - ${DATA_DIR}/postgres:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shiguang} -d ${POSTGRES_DB:-shiguang}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - shiguang
+
+  redis:
+    image: redis:7-alpine
+    container_name: shiguang-redis
+    restart: unless-stopped
+    mem_limit: 192m
+    # maxmemory 必须低于 mem_limit，否则 Redis 撑满后是被 OOM Killer 杀掉而不是淘汰键
+    command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru
+    volumes:
+      - ${DATA_DIR}/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - shiguang
+
+  minio:
+    image: minio/minio:latest
+    container_name: shiguang-minio
+    restart: unless-stopped
+    mem_limit: 384m
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${STORAGE_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${STORAGE_SECRET_KEY}
+      TZ: Asia/Shanghai
+    volumes:
+      - ${DATA_DIR}/minio:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - shiguang
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: shiguang-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MC_USER: ${STORAGE_ACCESS_KEY}
+      MC_PASSWORD: ${STORAGE_SECRET_KEY}
+      MC_BUCKET: ${STORAGE_BUCKET:-shiguang}
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $$MC_USER $$MC_PASSWORD &&
+      mc mb --ignore-existing local/$$MC_BUCKET &&
+      mc anonymous set download local/$$MC_BUCKET &&
+      echo 'MinIO bucket ready'
+      "
+    restart: "no"
+    networks:
+      - shiguang
+
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: shiguang-api
+    restart: unless-stopped
+    mem_limit: 640m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      APP_ENV: production
+      APP_SECRET_KEY: ${APP_SECRET_KEY}
+      APP_CORS_ORIGINS: ${APP_CORS_ORIGINS}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-shiguang}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-shiguang}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      STORAGE_ENDPOINT_URL: ${STORAGE_ENDPOINT_URL}
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-shiguang}
+      STORAGE_REGION: ${STORAGE_REGION:-us-east-1}
+      STORAGE_PUBLIC_BASE_URL: ${STORAGE_PUBLIC_BASE_URL}
+      COLLECTOR_BASE_URL: http://collector:8100/v1
+      COLLECTOR_API_KEY: ${COLLECTOR_API_KEY}
+      AI_API_KEY: ${AI_API_KEY}
+      AI_BASE_URL: ${AI_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-glm-4-flash}
+      AI_CHAT_MODEL_FALLBACK: ${AI_CHAT_MODEL_FALLBACK:-glm-4.5-flash}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-glm-4.6v-flash}
+      TZ: Asia/Shanghai
+    volumes:
+      - ${LOG_DIR}/api:/var/log/shiguang
+    networks:
+      - shiguang
+
+  collector:
+    build:
+      context: ../collector
+      dockerfile: Dockerfile
+    container_name: shiguang-collector
+    restart: unless-stopped
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    environment:
+      COLLECTOR_HOST: 0.0.0.0
+      COLLECTOR_PORT: 8100
+      COLLECTOR_API_KEY: ${COLLECTOR_API_KEY}
+      COLLECTOR_SOURCE: ${COLLECTOR_SOURCE:-tikhub}
+      COLLECTOR_DOWNLOAD_IMAGES: "true"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-shiguang}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: shiguang_collect
+      STORAGE_ENDPOINT_URL: http://minio:9000
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-shiguang}
+      STORAGE_REGION: ${STORAGE_REGION:-us-east-1}
+      STORAGE_PUBLIC_BASE_URL: ${STORAGE_PUBLIC_BASE_URL}
+      TIKHUB_API_KEY: ${TIKHUB_API_KEY}
+      TIKHUB_BASE_URL: ${TIKHUB_BASE_URL:-https://api.tikhub.io}
+      TZ: Asia/Shanghai
+    volumes:
+      - ${LOG_DIR}/collector:/var/log/shiguang
+    networks:
+      - shiguang
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_DEFAULT_PHONE: ${VITE_DEFAULT_PHONE:-13800000000}
+        VITE_DEFAULT_PASSWORD: ${VITE_DEFAULT_PASSWORD:-change-me}
+    container_name: shiguang-frontend
+    restart: unless-stopped
+    mem_limit: 64m
+    networks:
+      - shiguang
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: shiguang-nginx
+    restart: unless-stopped
+    mem_limit: 96m
+    depends_on:
+      - frontend
+      - api
+      - minio
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/snippets:/etc/nginx/snippets:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ${LOG_DIR}/nginx:/var/log/nginx
+    networks:
+      - shiguang
+
+networks:
+  shiguang:
+    driver: bridge
