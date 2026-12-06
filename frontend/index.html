@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- 必须单行：属性值里的换行会让部分 WebKit 版本漏掉 viewport-fit=cover -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#F5F5F7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="description" content="钩织、喝水、待办和日记，记下每天的小事。" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!--
+      别改回 black-translucent：iOS standalone 下它会让布局视口原点留在 y=0、
+      高度却按扣掉状态栏算（实测 innerHeight 793 / screen 852），屏幕底部正好空出
+      一条状态栏高度且网页画不进去，底栏怎么写都贴不了底。default 让系统把视口
+      放到状态栏下方，底边自然落在屏幕底。改这个值必须删掉主屏图标重新添加。
+    -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="拾光" />
+    <title>拾光</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+app:
+  debug: false
+
+server:
+  reload: false
+
+postgres:
+  host: postgres
+  port: 5432
+
+redis:
+  host: redis
+  port: 6379
+
+storage:
+  endpoint_url: http://minio:9000
+  access_key: shiguang
+  secret_key: shiguang123
+  bucket: shiguang
+  region: us-east-1
+  public_base_url: http://localhost:9000/shiguang
+
+logging:
+  level: INFO
+  json_logs: true

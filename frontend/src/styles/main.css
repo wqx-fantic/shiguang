@@ -1,0 +1,309 @@
+@import './tokens.css';
+@import 'tailwindcss';
+
+@theme {
+  /* Stitch Liquid Glass Memory — Manrope UI + Newsreader display */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  --font-display: 'Newsreader', 'Songti SC', 'PingFang SC', serif;
+  --font-headline: 'Newsreader', 'Songti SC', 'PingFang SC', serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  --font-label: 'Manrope', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+
+  --color-background: #f5f5f7;
+  --color-on-background: #1b1c1a;
+  --color-surface: #fbf9f5;
+  --color-surface-dim: #dbdad6;
+  --color-surface-bright: #fbf9f5;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f3f0;
+  --color-surface-container: #efeeea;
+  --color-surface-container-high: #e9e8e4;
+  --color-surface-container-highest: #e4e2df;
+  --color-surface-variant: #e4e2df;
+  --color-on-surface: #1b1c1a;
+  --color-on-surface-variant: #424843;
+  --color-outline: #727972;
+  --color-outline-variant: #c2c8c1;
+  --color-inverse-surface: #30312e;
+  --color-inverse-on-surface: #f2f1ed;
+  --color-inverse-primary: #b0ceb6;
+  --color-primary: #2c4635;
+  --color-primary-dim: #243a2c;
+  --color-primary-container: #cbead2;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #324d3b;
+  --color-primary-fixed: #cbead2;
+  --color-primary-fixed-dim: #b0ceb6;
+  --color-on-primary-fixed: #062011;
+  --color-secondary: #46654f;
+  --color-secondary-dim: #3a5642;
+  --color-secondary-container: #c5e8cc;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #4a6a53;
+  --color-secondary-fixed: #c8ebcf;
+  --color-secondary-fixed-dim: #accfb4;
+  --color-tertiary: #34452f;
+  --color-tertiary-container: #d4e8ca;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #3a4b35;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+
+  --spacing-safe: env(safe-area-inset-bottom, 0px);
+  --spacing-safe-top: env(safe-area-inset-top, 0px);
+  --spacing-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --spacing-safe-left: env(safe-area-inset-left, 0px);
+  --spacing-safe-right: env(safe-area-inset-right, 0px);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+}
+
+/* 主屏幕 PWA：文档本身不滚动，滚动全部交给 .app-scroll，壳由 .app-host 固定 */
+html.is-standalone,
+html.is-standalone body,
+html.is-standalone #app {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #f5f5f7;
+}
+
+/*
+ * 兜底：布局视口够不到屏幕底边时，那条区域由系统用画布背景色填充，网页画不进去。
+ * 把画布染成底栏色，它就会读成底栏的延伸而不是一块和页面同色的空白。
+ * 必须排在 is-standalone 之后才压得住。
+ */
+html.no-bottom-reach,
+html.no-bottom-reach body {
+  background-color: var(--color-surface-container);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-on-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+.filled-icon {
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+.ambient-shadow {
+  box-shadow:
+    0 4px 20px -2px rgba(90, 97, 86, 0.08),
+    0 0 3px rgba(90, 97, 86, 0.04);
+}
+
+.chart-bar {
+  transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes subtle-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.82;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-liquid-ring {
+  animation: subtle-pulse 4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* PWA 全屏：背景延伸至状态栏区域，内容由组件内 safe-area 顶开 */
+@supports (padding: env(safe-area-inset-top)) {
+  html,
+  body {
+    background: var(--color-background);
+  }
+}
+
+::selection {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+:root {
+  --sheet-progress: 0;
+}
+
+/*
+ * Liquid Glass（导航层专用）：必须叠在滚动内容上才有折射。
+ * 对照 conorluddy/LiquidGlassReference：glass 只做 chrome，不做列表。
+ */
+.liquid-glass {
+  background: var(--glass-nav-bg);
+  backdrop-filter: saturate(180%) blur(28px);
+  -webkit-backdrop-filter: saturate(180%) blur(28px);
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    0 1px 0 var(--glass-specular) inset,
+    0 10px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Stitch Liquid Glass Memory — dock / nav / cards */
+.glass-dock {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-shadow:
+    0 12px 32px -4px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.glass-nav {
+  background: rgba(245, 245, 247, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.stitch-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(44, 70, 53, 0.04);
+}
+
+.stitch-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-secondary) 75%, transparent);
+}
+
+.stitch-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.press-spring:active {
+  transform: scale(var(--press-scale));
+  transition: transform var(--spring-response) cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background: #ffffff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+.ios-row:active,
+.press-fill:active {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* ---------- 类 App：禁用文本选择与长按系统菜单 ---------- */
+
+html,
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  /* iOS 长按弹出「拷贝/存储图像」系统菜单 */
+  -webkit-touch-callout: none;
+}
+
+/* 输入框 / 富文本恢复可选中、可复制（长按选择光标） */
+input,
+textarea,
+[contenteditable='true'],
+select {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* 图片禁止拖拽与长按保存菜单（应用内长按另做处理） */
+img,
+picture,
+video,
+canvas {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
+
+/* 可点击元素长按不弹出系统菜单 */
+button,
+a,
+[role='button'],
+label,
+summary {
+  -webkit-touch-callout: none;
+}
+
+html,
+body,
+#app {
+  touch-action: manipulation;
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* 主滚动区单独允许纵向滑动 */
+.app-scroll {
+  touch-action: pan-y;
+}

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Life Manager - Crochet Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#62612b",
+                        "inverse-surface": "#0c0f0a",
+                        "on-surface": "#2e342a",
+                        "on-error-container": "#6e1400",
+                        "on-primary-fixed": "#26471f",
+                        "on-secondary-container": "#475641",
+                        "secondary-fixed-dim": "#c8dabf",
+                        "outline-variant": "#adb4a7",
+                        "on-tertiary-container": "#61602a",
+                        "tertiary-fixed": "#fcfab4",
+                        "surface": "#f8faf1",
+                        "error-dim": "#791903",
+                        "error-container": "#fd795a",
+                        "surface-container-highest": "#dee5d6",
+                        "inverse-primary": "#d0f9c1",
+                        "secondary-fixed": "#d6e8cc",
+                        "error": "#a73b21",
+                        "tertiary-container": "#fcfab4",
+                        "on-surface-variant": "#5a6156",
+                        "surface-bright": "#f8faf1",
+                        "on-tertiary-fixed": "#4e4d19",
+                        "surface-container": "#ebf0e3",
+                        "primary-dim": "#395b31",
+                        "tertiary-fixed-dim": "#eeeca7",
+                        "surface-dim": "#d5dcce",
+                        "primary-fixed": "#c5eeb7",
+                        "on-primary-container": "#385a30",
+                        "on-tertiary-fixed-variant": "#6b6a33",
+                        "on-error": "#fff7f6",
+                        "on-secondary": "#edfee2",
+                        "on-primary-fixed-variant": "#416439",
+                        "surface-container-low": "#f1f5ea",
+                        "primary": "#45683c",
+                        "outline": "#767d71",
+                        "primary-fixed-dim": "#b7dfa9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#dee5d6",
+                        "secondary": "#54634e",
+                        "secondary-dim": "#485742",
+                        "on-tertiary": "#fffcb7",
+                        "surface-tint": "#45683c",
+                        "on-primary": "#ebffe0",
+                        "background": "#f8faf1",
+                        "secondary-container": "#d6e8cc",
+                        "on-secondary-fixed-variant": "#50604a",
+                        "surface-container-high": "#e5eadd",
+                        "inverse-on-surface": "#9b9e96",
+                        "on-background": "#2e342a",
+                        "tertiary-dim": "#565520",
+                        "on-secondary-fixed": "#354330",
+                        "primary-container": "#c5eeb7"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Ambient shadow utility for softer, organic depth */
+        .shadow-ambient {
+            box-shadow: 0 4px 20px -2px rgba(90, 97, 86, 0.08), 0 0 3px rgba(90, 97, 86, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen relative antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Drawer Overlay -->
+<div aria-hidden="true" class="fixed inset-0 bg-inverse-surface/40 z-50 hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm" id="drawerOverlay"></div>
+<!-- Navigation Drawer (JSON Driven) -->
+<nav class="fixed inset-y-0 left-0 z-[60] flex flex-col p-4 bg-surface h-full w-72 rounded-r-xl shadow-xl transform -translate-x-full transition-transform duration-300 ease-in-out" id="navDrawer">
+<!-- Header: Profile -->
+<div class="flex items-center gap-4 p-4 border-b border-surface-variant mb-4">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center overflow-hidden shrink-0">
+<span class="material-symbols-outlined text-primary text-3xl icon-fill">account_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display font-black text-primary text-lg leading-tight">Alex Rivers</span>
+<span class="text-on-surface-variant text-xs">Pro Member</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex-1 space-y-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+                    Account Settings
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Preferences
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Usage Statistics
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-highest transition-colors active:opacity-80 font-body text-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Help &amp; Support
+                </a>
+</li>
+</ul>
+<div class="mt-auto pt-4 px-4 text-xs text-outline font-medium tracking-wide">
+            v2.4.0
+        </div>
+</nav>
+<!-- TopAppBar (JSON Driven) -->
+<header class="w-full top-0 sticky bg-surface z-40 shadow-sm flex items-center justify-between px-4 h-16 transition-colors">
+<button aria-label="Open Menu" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95" id="menuBtn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display font-bold text-primary text-xl tracking-tight">Life Manager</h1>
+<button aria-label="Account" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="max-w-5xl mx-auto p-4 md:p-8 space-y-8 pb-28 md:pb-8">
+<!-- Header Section -->
+<header class="flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-display font-bold text-on-background tracking-tight">Crochet Workspace</h2>
+<p class="text-on-surface-variant mt-1 text-sm">Track your loops and progress smoothly.</p>
+</div>
+<button class="bg-primary hover:bg-primary-dim text-on-primary px-4 py-2 rounded-lg font-medium text-sm shadow-sm flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Project
+            </button>
+</header>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<!-- In Progress Stat -->
+<div class="bg-primary-container rounded-2xl p-5 shadow-ambient relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-6xl text-primary">pending_actions</span>
+</div>
+<p class="text-on-primary-container font-label text-sm uppercase tracking-wider font-semibold opacity-80">进行中 (In Progress)</p>
+<p class="text-4xl font-display font-black text-on-primary-container mt-2">2</p>
+</div>
+<!-- Completed Stat -->
+<div class="bg-secondary-container rounded-2xl p-5 shadow-ambient relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20 transform translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-6xl text-secondary">verified</span>
+</div>
+<p class="text-on-secondary-container font-label text-sm uppercase tracking-wider font-semibold opacity-80">已完成 (Completed)</p>
+<p class="text-4xl font-display font-black text-on-secondary-container mt-2">15</p>
+</div>
+</section>
+<!-- Projects List -->
+<section class="space-y-4">
+<!-- Project 1: Blue Scarf -->
+<article class="bg-surface-container-lowest rounded-2xl p-5 shadow-ambient border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-start md:items-center">
+<!-- Image -->
+<div class="w-full md:w-32 h-32 rounded-xl overflow-hidden shrink-0 bg-surface-container relative">
+<img alt="Blue Scarf Project" class="w-full h-full object-cover" data-alt="A close-up, high-resolution photograph of a partially knitted blue scarf. The texture of the yarn is highly detailed, showing intricate stitches. The scene is illuminated by soft, natural, light-mode lighting, creating a calm and focused atmosphere. A pair of wooden knitting needles rests gently on the fabric, emphasizing a tactile, organic, and professional crafting environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2mj7Hk_26AImM5xe6xnkR2KNP_eGOSTw_wYmFzWw2_xn38dyl3SdesCHf0IYIDJU1rG6FZpr9e-7qfJrVjnHkDGlFRo41rTnwWwInuxYYyESO4oiDXyGNLrCH03T93WoAkpHIniIIsrwtEcAsb55oqwQeYawB3Sy8LaGn1ePT5HlXsB5qA6gEq-9NfIX6krsIDrkGmYqi2vBTm0ntPIAFmUtYc7eDqL_XQWkfA2nnGp6Qr3h8dz-x"/>
+</div>
+<!-- Content -->
+<div class="flex-1 w-full space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-tertiary-container text-on-tertiary-container text-xs px-2 py-0.5 rounded-full font-medium">Scarf</span>
+<span class="bg-primary-container text-on-primary-container text-xs px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Active
+                                </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface">蓝色围巾</h3>
+</div>
+<button aria-label="Options" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Progress Bar Section -->
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium text-on-surface-variant">
+<span>Progress (行)</span>
+<span class="text-primary font-bold"><span id="scarfCounter">120</span> / 300</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-300" style="width: 40%;"></div>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex items-center gap-3 w-full md:w-auto justify-end mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-surface-variant">
+<button aria-label="Decrease rows" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-variant text-on-surface-variant flex items-center justify-center transition-colors active:scale-90" onclick="updateCounter('scarfCounter', -1)">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="w-14 text-center font-display font-semibold text-lg text-on-surface">
+<span id="scarfCounterDisplay">120</span>
+</div>
+<button aria-label="Increase rows" class="w-10 h-10 rounded-full bg-primary hover:bg-primary-dim text-on-primary flex items-center justify-center shadow-sm transition-all active:scale-90" onclick="updateCounter('scarfCounter', 1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</article>
+<!-- Project 2: Bear Doll -->
+<article class="bg-surface-container-lowest rounded-2xl p-5 shadow-ambient border border-outline-variant/20 flex flex-col md:flex-row gap-6 items-start md:items-center">
+<!-- Image -->
+<div class="w-full md:w-32 h-32 rounded-xl overflow-hidden shrink-0 bg-surface-container relative">
+<img alt="Bear Doll Project" class="w-full h-full object-cover" data-alt="A beautifully crafted, small amigurumi crochet bear sitting on a clean, light-colored wooden table. The bear is made of soft brown yarn with black bead eyes. The lighting is bright, airy, and natural, fitting a modern light-mode aesthetic. The background is slightly blurred to keep the focus on the intricate crochet work, evoking a sense of creativity, calm, and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC7inWUi3424hq1gjdW3HDf6Pp7_lWz-fkrRh19JjIGSN-bhQ98Zeu3dKA82dD_a8cFISP1cy9VdjTHnq6OB0Ku5mynC39EuaCq084XVV8YxZkapZhYKX3ewAPw8p3A89xsJJ76B-9otby61HBGMp6LMudNFvnz1MgZZ29RkndgP9o42fL1_Vj0ZCmawR4sKhXDqqS4cQhOkk1mGkgjdmreZi8vN54hRqInsi0Rp9mi5XNy-kT279I"/>
+</div>
+<!-- Content -->
+<div class="flex-1 w-full space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-tertiary-container text-on-tertiary-container text-xs px-2 py-0.5 rounded-full font-medium">Amigurumi</span>
+<span class="bg-primary-container text-on-primary-container text-xs px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span> Active
+                                </span>
+</div>
+<h3 class="text-xl font-headline font-bold text-on-surface">小熊玩偶</h3>
+</div>
+<button aria-label="Options" class="text-outline hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Progress Details -->
+<div class="flex items-center gap-2 text-on-surface-variant bg-surface-container-low px-3 py-2 rounded-lg inline-flex">
+<span class="material-symbols-outlined text-[18px]">motion_photos_on</span>
+<span class="text-sm font-medium">当前进度: 第 <span class="text-primary font-bold text-base px-1" id="bearCounter">8</span> 圈</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex items-center gap-3 w-full md:w-auto justify-end mt-4 md:mt-0 pt-4 md:pt-0 border-t md:border-t-0 border-surface-variant">
+<button aria-label="Decrease rounds" class="w-10 h-10 rounded-full bg-surface-container hover:bg-surface-variant text-on-surface-variant flex items-center justify-center transition-colors active:scale-90" onclick="updateRound('bearCounter', -1)">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<div class="w-12 text-center font-display font-semibold text-lg text-on-surface">
+<span id="bearCounterDisplay">8</span>
+</div>
+<button aria-label="Increase rounds" class="w-10 h-10 rounded-full bg-primary hover:bg-primary-dim text-on-primary flex items-center justify-center shadow-sm transition-all active:scale-90" onclick="updateRound('bearCounter', 1)">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</article>
+</section>
+</main>
+<!-- BottomNavBar (JSON Driven) - Hidden on md+ screens -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface shadow-[0_-4px_20px_-2px_rgba(90,97,86,0.1)] rounded-t-xl z-50 md:hidden transition-colors">
+<!-- Tab 1: Today (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container transition-all active:scale-90 duration-200 rounded-xl group w-16" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary mb-1 transition-colors">calendar_today</span>
+<span class="font-label text-[10px] font-medium group-hover:text-secondary transition-colors">Today</span>
+</a>
+<!-- Tab 2: Crochet (ACTIVE based on Intent mapping) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-sm w-16 -mt-4 border-4 border-background transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined icon-fill">architecture</span>
+<span class="font-label text-[10px] font-bold mt-0.5">Crochet</span>
+</a>
+<!-- Tab 3: Dashboard (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container transition-all active:scale-90 duration-200 rounded-xl group w-16" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary mb-1 transition-colors">dashboard</span>
+<span class="font-label text-[10px] font-medium group-hover:text-secondary transition-colors">Dashboard</span>
+</a>
+<!-- Tab 4: Water (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container transition-all active:scale-90 duration-200 rounded-xl group w-16" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary mb-1 transition-colors">water_drop</span>
+<span class="font-label text-[10px] font-medium group-hover:text-secondary transition-colors">Water</span>
+</a>
+<!-- Tab 5: To-Do (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container transition-all active:scale-90 duration-200 rounded-xl group w-16" href="#">
+<span class="material-symbols-outlined group-hover:text-secondary mb-1 transition-colors">checklist</span>
+<span class="font-label text-[10px] font-medium group-hover:text-secondary transition-colors">To-Do</span>
+</a>
+</nav>
+<!-- Interactive Scripts -->
+<script>
+        // Drawer Logic
+        const menuBtn = document.getElementById('menuBtn');
+        const navDrawer = document.getElementById('navDrawer');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+
+        function toggleDrawer() {
+            const isClosed = navDrawer.classList.contains('-translate-x-full');
+            if (isClosed) {
+                // Open
+                navDrawer.classList.remove('-translate-x-full');
+                drawerOverlay.classList.remove('hidden');
+                // Small delay to allow display block to apply before fading in
+                setTimeout(() => drawerOverlay.classList.remove('opacity-0'), 10);
+            } else {
+                // Close
+                navDrawer.classList.add('-translate-x-full');
+                drawerOverlay.classList.add('opacity-0');
+                setTimeout(() => drawerOverlay.classList.add('hidden'), 300);
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleDrawer);
+        drawerOverlay.addEventListener('click', toggleDrawer);
+
+        // Counter Logic for UI Demonstration
+        function updateCounter(id, change) {
+            const el = document.getElementById(id);
+            const displayEl = document.getElementById(id + 'Display');
+            let current = parseInt(el.innerText);
+            
+            // Limit bounds for scarf (0 to 300)
+            let newValue = current + change;
+            if (newValue < 0) newValue = 0;
+            if (newValue > 300) newValue = 300;
+            
+            el.innerText = newValue;
+            displayEl.innerText = newValue;
+
+            // Animate scale subtly
+            displayEl.parentElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                displayEl.parentElement.style.transform = 'scale(1)';
+            }, 150);
+
+            // Update progress bar width visually
+            const bar = el.closest('.flex-1').querySelector('.bg-primary.rounded-full');
+            if(bar) {
+                const percentage = (newValue / 300) * 100;
+                bar.style.width = `${percentage}%`;
+            }
+        }
+
+        function updateRound(id, change) {
+            const el = document.getElementById(id);
+            const displayEl = document.getElementById(id + 'Display');
+            let current = parseInt(el.innerText);
+            
+            let newValue = current + change;
+            if (newValue < 1) newValue = 1; // Minimum round is 1
+            
+            el.innerText = newValue;
+            displayEl.innerText = newValue;
+
+             // Animate scale subtly
+             displayEl.parentElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                displayEl.parentElement.style.transform = 'scale(1)';
+            }, 150);
+        }
+    </script>
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>生活工坊 - 今日概览</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#54634e",
+                      "on-secondary-container": "#475641",
+                      "primary-container": "#c5eeb7",
+                      "on-primary-container": "#385a30",
+                      "secondary-dim": "#485742",
+                      "tertiary-dim": "#565520",
+                      "on-surface-variant": "#5a6156",
+                      "surface-container": "#ebf0e3",
+                      "error": "#a73b21",
+                      "on-tertiary-fixed": "#4e4d19",
+                      "on-surface": "#2e342a",
+                      "tertiary-container": "#fcfab4",
+                      "primary": "#45683c",
+                      "secondary-fixed": "#d6e8cc",
+                      "tertiary-fixed-dim": "#eeeca7",
+                      "error-container": "#fd795a",
+                      "outline": "#767d71",
+                      "surface-tint": "#45683c",
+                      "primary-dim": "#395b31",
+                      "on-primary-fixed-variant": "#416439",
+                      "tertiary-fixed": "#fcfab4",
+                      "on-primary-fixed": "#26471f",
+                      "surface-container-highest": "#dee5d6",
+                      "on-secondary-fixed-variant": "#50604a",
+                      "surface-variant": "#dee5d6",
+                      "secondary-fixed-dim": "#c8dabf",
+                      "on-secondary-fixed": "#354330",
+                      "on-background": "#2e342a",
+                      "surface": "#f8faf1",
+                      "tertiary": "#62612b",
+                      "inverse-surface": "#0c0f0a",
+                      "surface-container-low": "#f1f5ea",
+                      "on-error": "#fff7f6",
+                      "primary-fixed": "#c5eeb7",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#adb4a7",
+                      "on-tertiary-container": "#61602a",
+                      "on-primary": "#ebffe0",
+                      "surface-bright": "#f8faf1",
+                      "on-secondary": "#edfee2",
+                      "background": "#f8faf1",
+                      "secondary-container": "#d6e8cc",
+                      "surface-dim": "#d5dcce",
+                      "on-tertiary": "#fffcb7",
+                      "primary-fixed-dim": "#b7dfa9",
+                      "error-dim": "#791903",
+                      "on-error-container": "#6e1400",
+                      "inverse-primary": "#d0f9c1",
+                      "on-tertiary-fixed-variant": "#6b6a33",
+                      "inverse-on-surface": "#9b9e96",
+                      "surface-container-high": "#e5eadd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "fontFamily": {
+                      "headline": ["Inter"],
+                      "display": ["Inter"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .filled-icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Subtle circular background decorations */
+        .bg-decoration {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bg-dec-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(197, 238, 183, 0.4); /* primary-container */
+            top: -100px;
+            right: -100px;
+        }
+        .bg-dec-2 {
+            width: 250px;
+            height: 250px;
+            background: rgba(214, 232, 204, 0.5); /* secondary-container */
+            bottom: 100px;
+            left: -80px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden pb-24">
+<!-- Decorative Background Elements -->
+<div class="bg-decoration bg-dec-1"></div>
+<div class="bg-decoration bg-dec-2"></div>
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface z-40">
+<div class="flex justify-between items-center px-4 py-2 w-full">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small, professional portrait photograph of an elegant professional woman. The image is taken in a brightly lit modern office setting with an out-of-focus background. The lighting is soft and natural, emphasizing a calm and reliable persona. The overall color palette is warm, organic, and perfectly harmonizes with a sophisticated green and neutral aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcmyygLXj2PXHh5cfcKJbT5d7Pqr9XNZI9KVY35oJMTyYI1XQ6bd1HsuvBRAKyeydesaBkRNVQknW3vDO4P5Rb92Z9s4ro22l_Z1GshOztjlll2mZpb67Jr3Yspswahv8VGjY7y5xeCUIM5g6beVgb03k5NKjH7aOoxOXl7UHAMyQ9ofPE0R2JnrjqZuTzWoajW3FhQFhL01whkInPwpGMGqLqYCbqvAn_vlLYQA-29WBSgXoqQyFW"/>
+</div>
+<h1 class="font-headline text-on-surface font-semibold text-xl font-bold text-primary">生活工坊</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors active:opacity-70 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative z-10 px-4 md:px-6 py-6 max-w-4xl mx-auto space-y-6">
+<!-- Header Section -->
+<section class="space-y-1">
+<h2 class="text-2xl font-display font-semibold text-on-surface">今日概览</h2>
+<p class="text-sm font-body text-on-surface-variant">保持平衡，稳步前行。</p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- 喝水卡片 (Water Intake) -->
+<article class="bg-surface-container rounded-xl p-5 shadow-sm relative overflow-hidden flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined filled-icon" data-icon="water_drop">water_drop</span>
+<h3 class="font-label font-semibold">今日饮水</h3>
+</div>
+</div>
+<div class="flex items-center justify-center relative py-4">
+<!-- Circular Progress Indicator -->
+<svg class="w-32 h-32 transform -rotate-90" viewbox="0 0 100 100">
+<circle class="text-surface-variant" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="100.48" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-display font-bold text-on-surface">1200</span>
+<span class="text-xs font-body text-on-surface-variant">/ 2000 ml</span>
+</div>
+</div>
+<button class="mt-4 w-full bg-primary text-on-primary py-2 rounded-lg font-label text-sm hover:bg-primary-dim transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> 记录一杯水
+                </button>
+</article>
+<div class="space-y-4 flex flex-col">
+<!-- 钩织卡片 (Knitting Progress) -->
+<article class="bg-surface-container rounded-xl p-5 shadow-sm hover:bg-surface-container-high transition-colors flex-1 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<h3 class="font-label font-semibold">钩织项目</h3>
+</div>
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-1 rounded-full font-label">进行中</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-end">
+<h4 class="font-body font-medium text-on-surface text-lg">蓝色围巾</h4>
+<span class="text-sm font-label text-on-surface-variant">65%</span>
+</div>
+<!-- Rounded Progress Bar -->
+<div class="w-full bg-surface-variant rounded-full h-2.5 overflow-hidden">
+<div class="bg-secondary h-2.5 rounded-full" style="width: 65%"></div>
+</div>
+<p class="text-xs text-on-surface-variant font-body">预计还需 3 小时完成</p>
+</div>
+</article>
+<!-- 待办卡片 (To-Do List) -->
+<article class="bg-surface-container rounded-xl p-5 shadow-sm hover:bg-surface-container-high transition-colors flex-1 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<h3 class="font-label font-semibold">今日待办</h3>
+</div>
+<span class="text-xs text-on-surface-variant font-label">还有 3 项未完成</span>
+</div>
+<ul class="space-y-3 mt-2">
+<li class="flex items-center gap-3">
+<button class="w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center hover:border-primary transition-colors"></button>
+<span class="font-body text-sm text-on-surface">回复客户邮件</span>
+</li>
+<li class="flex items-center gap-3">
+<button class="w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center hover:border-primary transition-colors"></button>
+<span class="font-body text-sm text-on-surface">整理工作笔记</span>
+</li>
+<li class="flex items-center gap-3">
+<button class="w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center hover:border-primary transition-colors"></button>
+<span class="font-body text-sm text-on-surface">准备项目周报</span>
+</li>
+</ul>
+</article>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 border-t border-transparent">
+<!-- Active: 今日 -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1 scale-95 active:scale-90 transition-transform duration-200 group">
+<span class="material-symbols-outlined filled-icon group-hover:text-primary" data-icon="calendar_today">calendar_today</span>
+<span class="font-label text-xs mt-1">今日</span>
+</button>
+<!-- Inactive: 钩织 -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-95 active:scale-90 transition-transform duration-200 group">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="architecture">architecture</span>
+<span class="font-label text-xs mt-1">钩织</span>
+</button>
+<!-- Inactive: 喝水 -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-95 active:scale-90 transition-transform duration-200 group">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="water_drop">water_drop</span>
+<span class="font-label text-xs mt-1">喝水</span>
+</button>
+<!-- Inactive: 待办 -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary scale-95 active:scale-90 transition-transform duration-200 group">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="check_circle">check_circle</span>
+<span class="font-label text-xs mt-1">待办</span>
+</button>
+</div>
+</nav>
+</body></html>
